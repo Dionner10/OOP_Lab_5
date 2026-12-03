@@ -15,16 +15,20 @@ void QuadraticEquation::findRoots() const {
         return;
     }
 
-    double d = b * b - 4 * a * c;
+    double diskriminante = b * b - 4 * a * c;
 
-    if (d > 0) {
-        double x1 = (-b + std::sqrt(d)) / (2 * a);
-        double x2 = (-b - std::sqrt(d)) / (2 * a);
+    if (diskriminante > 0) {
+        double x1 = (-b + std::sqrt(diskriminante)) / (2 * a);
+        double x2 = (-b - std::sqrt(diskriminante)) / (2 * a);
         std::cout << "  Два дійсних корені: x1 = " << x1 << ", x2 = " << x2 << "\n";
-    } else if (d == 0) {
+    } else if (diskriminante == 0) {
         double x = -b / (2 * a);
         std::cout << "  Один дійсний корінь: x = " << x << "\n";
     } else {
-        std::cout << "  Дійсних коренів немає (D < 0).\n";
+        double realPart = -b / (2 * a);
+        double imagPart = std::sqrt(-diskriminante) / std::abs(2 * a);
+
+        std::cout << "x1 = " << realPart << "+" << imagPart << "i\n";
+        std::cout << "x2 = " << realPart << "-" << imagPart << "i\n";
     }
 }
